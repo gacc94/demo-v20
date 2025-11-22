@@ -11,7 +11,7 @@ type SignalState<T> = {
     [K in keyof T]: Signal<T[K]>;
 };
 
-export interface StateStore extends WritableStateSource<InitialState>, SignalState<InitialState> {}
+export type StateStore = WritableStateSource<InitialState> & SignalState<InitialState>;
 
 @Injectable({
     providedIn: 'root',

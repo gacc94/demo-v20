@@ -140,10 +140,11 @@ export const MoviesStore = signalStore(
                                         page: page + 1,
                                     },
                                 }),
-                            error: (error: Error) =>
+                            error: (error: Error) => {
                                 patchState(store, {
                                     nowPlaying: { ...store.nowPlaying(), error },
-                                }),
+                                });
+                            },
                             complete: () =>
                                 patchState(store, {
                                     nowPlaying: { ...store.nowPlaying(), isLoading: false },

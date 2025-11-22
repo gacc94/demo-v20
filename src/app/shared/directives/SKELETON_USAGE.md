@@ -21,13 +21,13 @@ Directiva profesional y avanzada para crear skeleton loaders en Angular v20. Uti
 La directiva es standalone, simplemente impórtala donde la necesites:
 
 ```typescript
-import { Skeleton } from './shared/directives/skeleton';
+import { Skeleton } from "./shared/directives/skeleton";
 
 @Component({
-  selector: 'app-my-component',
-  standalone: true,
-  imports: [Skeleton],
-  // ...
+    selector: "app-my-component",
+    standalone: true,
+    imports: [Skeleton],
+    // ...
 })
 export class MyComponent {}
 ```
@@ -38,116 +38,59 @@ export class MyComponent {}
 
 ```html
 <!-- Skeleton simple -->
-<div skeleton [isLoading]="isLoading()">
-  Contenido real aquí
-</div>
+<div skeleton [isLoading]="isLoading()">Contenido real aquí</div>
 ```
 
 ### Diferentes Tipos de Animación
 
 ```html
 <!-- Shimmer (por defecto) -->
-<div skeleton 
-     [isLoading]="isLoading()" 
-     [skeletonType]="'shimmer'">
-  Contenido
-</div>
+<div skeleton [isLoading]="isLoading()" [skeletonType]="'shimmer'">Contenido</div>
 
 <!-- Pulse -->
-<div skeleton 
-     [isLoading]="isLoading()" 
-     [skeletonType]="'pulse'">
-  Contenido
-</div>
+<div skeleton [isLoading]="isLoading()" [skeletonType]="'pulse'">Contenido</div>
 
 <!-- Wave -->
-<div skeleton 
-     [isLoading]="isLoading()" 
-     [skeletonType]="'wave'">
-  Contenido
-</div>
+<div skeleton [isLoading]="isLoading()" [skeletonType]="'wave'">Contenido</div>
 ```
 
 ### Diferentes Formas
 
 ```html
 <!-- Rectángulo (por defecto) -->
-<div skeleton 
-     [isLoading]="isLoading()" 
-     [skeletonShape]="'rect'"
-     [skeletonHeight]="'100px'"
-     [skeletonWidth]="'200px'">
-</div>
+<div skeleton [isLoading]="isLoading()" [skeletonShape]="'rect'" [skeletonHeight]="'100px'" [skeletonWidth]="'200px'"></div>
 
 <!-- Círculo (perfecto para avatares) -->
-<div skeleton 
-     [isLoading]="isLoading()" 
-     [skeletonShape]="'circle'"
-     [skeletonHeight]="'80px'"
-     [skeletonWidth]="'80px'">
-</div>
+<div skeleton [isLoading]="isLoading()" [skeletonShape]="'circle'" [skeletonHeight]="'80px'" [skeletonWidth]="'80px'"></div>
 
 <!-- Texto con múltiples líneas -->
-<div skeleton 
-     [isLoading]="isLoading()" 
-     [skeletonShape]="'text'"
-     [skeletonLines]="3">
-</div>
+<div skeleton [isLoading]="isLoading()" [skeletonShape]="'text'" [skeletonLines]="3"></div>
 ```
 
 ### Personalización Avanzada
 
 ```html
 <!-- Skeleton totalmente personalizado -->
-<div skeleton 
-     [isLoading]="isLoading()" 
-     [skeletonType]="'shimmer'"
-     [skeletonShape]="'rect'"
-     [skeletonHeight]="'150px'"
-     [skeletonWidth]="'100%'"
-     [skeletonBorderRadius]="'12px'"
-     [skeletonAnimationDuration]="'1.5s'"
-     [skeletonTheme]="'#e3f2fd'">
-  Contenido real
-</div>
+<div skeleton [isLoading]="isLoading()" [skeletonType]="'shimmer'" [skeletonShape]="'rect'" [skeletonHeight]="'150px'" [skeletonWidth]="'100%'" [skeletonBorderRadius]="'12px'" [skeletonAnimationDuration]="'1.5s'" [skeletonTheme]="'#e3f2fd'">Contenido real</div>
 ```
 
 ### Ejemplo de Tarjeta de Producto
 
 ```html
 <div class="product-card">
-  <!-- Imagen del producto -->
-  <div skeleton 
-       [isLoading]="isLoading()" 
-       [skeletonType]="'shimmer'"
-       [skeletonHeight]="'200px'"
-       [skeletonBorderRadius]="'8px'">
-    <img [src]="product.image" alt="Product">
-  </div>
-  
-  <!-- Título -->
-  <h3 skeleton 
-      [isLoading]="isLoading()" 
-      [skeletonShape]="'text'"
-      [skeletonHeight]="'24px'">
-    {{ product.title }}
-  </h3>
-  
-  <!-- Descripción -->
-  <p skeleton 
-     [isLoading]="isLoading()" 
-     [skeletonShape]="'text'"
-     [skeletonLines]="3">
-    {{ product.description }}
-  </p>
-  
-  <!-- Precio -->
-  <div skeleton 
-       [isLoading]="isLoading()" 
-       [skeletonWidth]="'100px'"
-       [skeletonHeight]="'32px'">
-    {{ product.price | currency }}
-  </div>
+    <!-- Imagen del producto -->
+    <div skeleton [isLoading]="isLoading()" [skeletonType]="'shimmer'" [skeletonHeight]="'200px'" [skeletonBorderRadius]="'8px'">
+        <img [src]="product.image" alt="Product" />
+    </div>
+
+    <!-- Título -->
+    <h3 skeleton [isLoading]="isLoading()" [skeletonShape]="'text'" [skeletonHeight]="'24px'">{{ product.title }}</h3>
+
+    <!-- Descripción -->
+    <p skeleton [isLoading]="isLoading()" [skeletonShape]="'text'" [skeletonLines]="3">{{ product.description }}</p>
+
+    <!-- Precio -->
+    <div skeleton [isLoading]="isLoading()" [skeletonWidth]="'100px'" [skeletonHeight]="'32px'">{{ product.price | currency }}</div>
 </div>
 ```
 
@@ -155,93 +98,71 @@ export class MyComponent {}
 
 ```html
 <div class="user-list">
-  @for (user of users(); track user.id) {
+    @for (user of users(); track user.id) {
     <div class="user-item">
-      <!-- Avatar -->
-      <div skeleton 
-           [isLoading]="isLoading()" 
-           [skeletonShape]="'circle'"
-           [skeletonHeight]="'50px'"
-           [skeletonWidth]="'50px'">
-        <img [src]="user.avatar" alt="Avatar">
-      </div>
-      
-      <!-- Info del usuario -->
-      <div class="user-info">
-        <h4 skeleton 
-            [isLoading]="isLoading()" 
-            [skeletonShape]="'text'"
-            [skeletonWidth]="'150px'">
-          {{ user.name }}
-        </h4>
-        <p skeleton 
-           [isLoading]="isLoading()" 
-           [skeletonShape]="'text'"
-           [skeletonWidth]="'200px'">
-          {{ user.email }}
-        </p>
-      </div>
+        <!-- Avatar -->
+        <div skeleton [isLoading]="isLoading()" [skeletonShape]="'circle'" [skeletonHeight]="'50px'" [skeletonWidth]="'50px'">
+            <img [src]="user.avatar" alt="Avatar" />
+        </div>
+
+        <!-- Info del usuario -->
+        <div class="user-info">
+            <h4 skeleton [isLoading]="isLoading()" [skeletonShape]="'text'" [skeletonWidth]="'150px'">{{ user.name }}</h4>
+            <p skeleton [isLoading]="isLoading()" [skeletonShape]="'text'" [skeletonWidth]="'200px'">{{ user.email }}</p>
+        </div>
     </div>
-  }
+    }
 </div>
 ```
 
 ### Ejemplo con Componente
 
 ```typescript
-import { Component, signal } from '@angular/core';
-import { Skeleton } from './shared/directives/skeleton';
+import { Component, signal } from "@angular/core";
+import { Skeleton } from "./shared/directives/skeleton";
 
 @Component({
-  selector: 'app-movie-card',
-  standalone: true,
-  imports: [Skeleton],
-  template: `
-    <div class="movie-card">
-      <div skeleton 
-           [isLoading]="isLoading()" 
-           [skeletonType]="'shimmer'"
-           [skeletonHeight]="'300px'"
-           [skeletonBorderRadius]="'12px'">
-        <img [src]="movie()?.poster" alt="Movie poster">
-      </div>
-      
-      <h2 skeleton 
-          [isLoading]="isLoading()" 
-          [skeletonShape]="'text'"
-          [skeletonHeight]="'28px'">
-        {{ movie()?.title }}
-      </h2>
-      
-      <p skeleton 
-         [isLoading]="isLoading()" 
-         [skeletonShape]="'text'"
-         [skeletonLines]="4">
-        {{ movie()?.overview }}
-      </p>
-    </div>
-  `,
-  styles: [`
-    .movie-card {
-      max-width: 400px;
-      padding: 16px;
-    }
-  `]
+    selector: "app-movie-card",
+    standalone: true,
+    imports: [Skeleton],
+    template: `
+        <div class="movie-card">
+            <div skeleton [isLoading]="isLoading()" [skeletonType]="'shimmer'" [skeletonHeight]="'300px'" [skeletonBorderRadius]="'12px'">
+                <img [src]="movie()?.poster" alt="Movie poster" />
+            </div>
+
+            <h2 skeleton [isLoading]="isLoading()" [skeletonShape]="'text'" [skeletonHeight]="'28px'">
+                {{ movie()?.title }}
+            </h2>
+
+            <p skeleton [isLoading]="isLoading()" [skeletonShape]="'text'" [skeletonLines]="4">
+                {{ movie()?.overview }}
+            </p>
+        </div>
+    `,
+    styles: [
+        `
+            .movie-card {
+                max-width: 400px;
+                padding: 16px;
+            }
+        `,
+    ],
 })
 export class MovieCardComponent {
-  isLoading = signal(true);
-  movie = signal<Movie | null>(null);
+    isLoading = signal(true);
+    movie = signal<Movie | null>(null);
 
-  ngOnInit() {
-    this.loadMovie();
-  }
+    ngOnInit() {
+        this.loadMovie();
+    }
 
-  async loadMovie() {
-    this.isLoading.set(true);
-    const data = await this.movieService.getMovie(this.movieId);
-    this.movie.set(data);
-    this.isLoading.set(false);
-  }
+    async loadMovie() {
+        this.isLoading.set(true);
+        const data = await this.movieService.getMovie(this.movieId);
+        this.movie.set(data);
+        this.isLoading.set(false);
+    }
 }
 ```
 
@@ -272,18 +193,18 @@ El archivo `styles.scss` incluye clases de utilidad para casos comunes:
 
 ## 🎯 Propiedades de la Directiva
 
-| Propiedad | Tipo | Default | Descripción |
-|-----------|------|---------|-------------|
-| `isLoading` | `boolean` | **requerido** | Estado de carga |
-| `skeletonType` | `'shimmer' \| 'pulse' \| 'wave'` | `'shimmer'` | Tipo de animación |
-| `skeletonShape` | `'rect' \| 'circle' \| 'text'` | `'rect'` | Forma del skeleton |
-| `skeletonHeight` | `string \| null` | `null` | Altura personalizada |
-| `skeletonWidth` | `string \| null` | `null` | Ancho personalizado |
-| `skeletonBorderRadius` | `string \| null` | `null` | Border radius personalizado |
-| `skeletonLines` | `number` | `1` | Número de líneas (para texto) |
-| `skeletonAnimationDuration` | `string` | `'1.2s'` | Duración de la animación |
-| `skeletonTheme` | `string \| null` | `null` | Color de tema personalizado |
-| `skeletonGradient` | `boolean` | `true` | Habilitar efecto gradiente |
+| Propiedad                   | Tipo                             | Default       | Descripción                   |
+| --------------------------- | -------------------------------- | ------------- | ----------------------------- |
+| `isLoading`                 | `boolean`                        | **requerido** | Estado de carga               |
+| `skeletonType`              | `'shimmer' \| 'pulse' \| 'wave'` | `'shimmer'`   | Tipo de animación             |
+| `skeletonShape`             | `'rect' \| 'circle' \| 'text'`   | `'rect'`      | Forma del skeleton            |
+| `skeletonHeight`            | `string \| null`                 | `null`        | Altura personalizada          |
+| `skeletonWidth`             | `string \| null`                 | `null`        | Ancho personalizado           |
+| `skeletonBorderRadius`      | `string \| null`                 | `null`        | Border radius personalizado   |
+| `skeletonLines`             | `number`                         | `1`           | Número de líneas (para texto) |
+| `skeletonAnimationDuration` | `string`                         | `'1.2s'`      | Duración de la animación      |
+| `skeletonTheme`             | `string \| null`                 | `null`        | Color de tema personalizado   |
+| `skeletonGradient`          | `boolean`                        | `true`        | Habilitar efecto gradiente    |
 
 ## 🎨 Variables CSS Personalizables
 
@@ -291,20 +212,20 @@ Puedes personalizar los colores globalmente en tu CSS:
 
 ```scss
 :root {
-  --skeleton-base-color: #e0e0e0;
-  --skeleton-shine-color: #f5f5f5;
-  --skeleton-dark-color: #d0d0d0;
-  --skeleton-animation-duration: 1.2s;
-  --skeleton-border-radius: 4px;
+    --skeleton-base-color: #e0e0e0;
+    --skeleton-shine-color: #f5f5f5;
+    --skeleton-dark-color: #d0d0d0;
+    --skeleton-animation-duration: 1.2s;
+    --skeleton-border-radius: 4px;
 }
 
 // Tema oscuro personalizado
 @media (prefers-color-scheme: dark) {
-  :root {
-    --skeleton-base-color: #2a2a2a;
-    --skeleton-shine-color: #3a3a3a;
-    --skeleton-dark-color: #1a1a1a;
-  }
+    :root {
+        --skeleton-base-color: #2a2a2a;
+        --skeleton-shine-color: #3a3a3a;
+        --skeleton-dark-color: #1a1a1a;
+    }
 }
 ```
 
@@ -338,10 +259,9 @@ Soporte automático para modo oscuro usando `prefers-color-scheme`.
 ## 💡 Tips y Mejores Prácticas
 
 1. **Usa el tipo de animación apropiado**:
-
-   - `shimmer`: Para contenido general (recomendado)
-   - `pulse`: Para elementos pequeños o iconos
-   - `wave`: Para efectos más dramáticos
+    - `shimmer`: Para contenido general (recomendado)
+    - `pulse`: Para elementos pequeños o iconos
+    - `wave`: Para efectos más dramáticos
 
 2. **Mantén la forma consistente** con el contenido real
 

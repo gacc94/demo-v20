@@ -1,10 +1,10 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
 @Pipe({
-	name: 'transitionName',
+    name: 'transitionName',
 })
 export class TransitionNamePipe implements PipeTransform {
-	transform(value: string, id: string): string {
-		return `${value}-${id}`;
-	}
+    transform(value: string, id: string): string {
+        return `${value}-${id}`;
+    }
 }
